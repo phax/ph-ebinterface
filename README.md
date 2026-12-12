@@ -52,8 +52,8 @@ See https://github.com/phax/ph-jaxb-pom#gradle-usage for help on this specific i
   
 # News and noteworthy
 
-v8.1.2 - work in progress
-* The visualization XSLTs for ebInterface 4.1 to 6.1 now label reductions correctly as "Abschlag" if the document uses a namespace prefix (e.g. `eb:Reduction`) - they were shown as "Aufschlag" before (see https://github.com/austriapro/ebinterface-web/issues/14)
+v8.1.2 - 2026-12-12
+* The visualization XSLTs for ebInterface 4.1 to 6.1 now label reductions correctly as "Abschlag" if the document uses a namespace prefix (e.g. `eb:Reduction`) - they were shown as "Aufschlag" before (see https://github.com/austriapro/ebinterface-standards/issues/30)
 * The visualization XSLTs for ebInterface 4.1 to 4.3 now show the comment of reductions and surcharges on document level
 
 v8.1.1 - 2026-10-07
