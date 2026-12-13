@@ -52,6 +52,11 @@ See https://github.com/phax/ph-jaxb-pom#gradle-usage for help on this specific i
   
 # News and noteworthy
 
+v8.2.0 - work in progress
+* Added the new class `CEbInterfaceVersion` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-ebinterface-version.properties`
+* Added the new class `EbInterfaceUpgrader` that upgrades ebInterface invoices of version 3.0 and later to ebInterface 6.1. Version 4.3 is upgraded directly to 6.1 to keep the below the line items. Information that 6.1 cannot represent otherwise is kept in `Extension/Custom` and reported as a warning; XML signatures are removed
+  * ebInterface 3.0, 3.02 and 4.0 cancellation documents contain no date of the cancelled original document, which 6.1 requires. The date can be provided via `setCancelledOriginalDocumentDate`; otherwise the placeholder 1900-01-01 (`DEFAULT_CANCELLED_ORIGINAL_DOCUMENT_DATE`) is used and a warning is reported
+
 v8.1.2 - 2026-12-12
 * The visualization XSLTs for ebInterface 4.1 to 6.1 now label reductions correctly as "Abschlag" if the document uses a namespace prefix (e.g. `eb:Reduction`) - they were shown as "Aufschlag" before (see https://github.com/austriapro/ebinterface-standards/issues/30)
 * The visualization XSLTs for ebInterface 4.1 to 4.3 now show the comment of reductions and surcharges on document level

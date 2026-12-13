@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test file for the upgrade 4.3 -> 6.1: non-EUR invoice, DirectDebit, language without ISO 639-1 code -->
+<eb:Invoice xmlns:eb="http://www.ebinterface.at/schema/4p3/"
+            eb:GeneratingSystem="Upgrade test file" eb:DocumentType="CreditMemo" eb:InvoiceCurrency="USD"
+            eb:Language="mul">
+  <eb:InvoiceNumber>2016-4712</eb:InvoiceNumber>
+  <eb:InvoiceDate>2016-12-12</eb:InvoiceDate>
+  <eb:Biller>
+    <eb:VATIdentificationNumber>ATU12345678</eb:VATIdentificationNumber>
+    <eb:Address>
+      <eb:Name>Biller GmbH</eb:Name>
+      <eb:Street>Rechnungsgasse 2</eb:Street>
+      <eb:Town>Graz</eb:Town>
+      <eb:ZIP>8010</eb:ZIP>
+      <eb:Country eb:CountryCode="AT">Österreich</eb:Country>
+    </eb:Address>
+  </eb:Biller>
+  <eb:InvoiceRecipient>
+    <eb:VATIdentificationNumber>00000000</eb:VATIdentificationNumber>
+    <eb:Address>
+      <eb:Name>Recipient Inc.</eb:Name>
+      <eb:Street>Main Street 1</eb:Street>
+      <eb:Town>New York</eb:Town>
+      <eb:ZIP>10001</eb:ZIP>
+      <eb:Country eb:CountryCode="US">USA</eb:Country>
+    </eb:Address>
+  </eb:InvoiceRecipient>
+  <eb:Details>
+    <eb:ItemList>
+      <eb:ListLineItem>
+        <eb:Description>Standard rate item</eb:Description>
+        <eb:Quantity eb:Unit="STK">1</eb:Quantity>
+        <eb:UnitPrice>100</eb:UnitPrice>
+        <eb:VATRate>20</eb:VATRate>
+        <eb:LineItemAmount>100.00</eb:LineItemAmount>
+      </eb:ListLineItem>
+      <eb:ListLineItem>
+        <eb:Description>Reduced rate item</eb:Description>
+        <eb:Quantity eb:Unit="STK">1</eb:Quantity>
+        <eb:UnitPrice>100</eb:UnitPrice>
+        <eb:VATRate>13</eb:VATRate>
+        <eb:LineItemAmount>100.00</eb:LineItemAmount>
+      </eb:ListLineItem>
+    </eb:ItemList>
+  </eb:Details>
+  <eb:Tax>
+    <eb:VAT>
+      <eb:VATItem>
+        <eb:TaxedAmount>100.00</eb:TaxedAmount>
+        <eb:VATRate>20</eb:VATRate>
+        <eb:Amount>20.00</eb:Amount>
+        <eb:AccountingCurrencyAmount eb:Currency="EUR">18.50</eb:AccountingCurrencyAmount>
+      </eb:VATItem>
+      <eb:VATItem>
+        <eb:TaxedAmount>100.00</eb:TaxedAmount>
+        <eb:VATRate>13</eb:VATRate>
+        <eb:Amount>13.00</eb:Amount>
+      </eb:VATItem>
+    </eb:VAT>
+  </eb:Tax>
+  <eb:TotalGrossAmount>233.00</eb:TotalGrossAmount>
+  <eb:PayableAmount>233.00</eb:PayableAmount>
+  <eb:PaymentMethod>
+    <eb:DirectDebit/>
+  </eb:PaymentMethod>
+</eb:Invoice>

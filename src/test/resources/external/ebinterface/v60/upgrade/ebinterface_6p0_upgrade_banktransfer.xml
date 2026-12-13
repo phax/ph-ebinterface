@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file for the ebInterface 6.0 to 6.1 upgrade: universal bank transaction with all account details -->
+<Invoice xmlns="http://www.ebinterface.at/schema/6p0/"
+         GeneratingSystem="ph-ebinterface upgrade test"
+         DocumentType="Invoice"
+         InvoiceCurrency="EUR">
+  <InvoiceNumber>2024-0817</InvoiceNumber>
+  <InvoiceDate>2024-03-03</InvoiceDate>
+  <Biller>
+    <VATIdentificationNumber>ATU12345678</VATIdentificationNumber>
+  </Biller>
+  <InvoiceRecipient>
+    <VATIdentificationNumber>ATU87654321</VATIdentificationNumber>
+  </InvoiceRecipient>
+  <Details>
+    <ItemList>
+      <ListLineItem>
+        <Description>Item</Description>
+        <Quantity Unit="C62">1</Quantity>
+        <UnitPrice>10.00</UnitPrice>
+        <TaxItem>
+          <TaxableAmount>10.00</TaxableAmount>
+          <TaxPercent TaxCategoryCode="S">20</TaxPercent>
+          <TaxAmount>2.00</TaxAmount>
+        </TaxItem>
+        <LineItemAmount>10.00</LineItemAmount>
+      </ListLineItem>
+    </ItemList>
+  </Details>
+  <Tax>
+    <TaxItem>
+      <TaxableAmount>10.00</TaxableAmount>
+      <TaxPercent TaxCategoryCode="S">20</TaxPercent>
+      <TaxAmount>2.00</TaxAmount>
+    </TaxItem>
+  </Tax>
+  <TotalGrossAmount>12.00</TotalGrossAmount>
+  <PayableAmount>12.00</PayableAmount>
+  <PaymentMethod>
+    <UniversalBankTransaction ConsolidatorPayable="false">
+      <BeneficiaryAccount>
+        <BankName>Bank</BankName>
+        <BankCode BankCodeType="AT">12000</BankCode>
+        <BIC>BKAUATWW</BIC>
+        <BankAccountNr>123456789</BankAccountNr>
+        <IBAN>AT611904300234573201</IBAN>
+        <BankAccountOwner>Biller</BankAccountOwner>
+      </BeneficiaryAccount>
+      <BeneficiaryAccount>
+        <IBAN>AT611904300234573202</IBAN>
+      </BeneficiaryAccount>
+      <PaymentReference CheckSum="7">REF-1</PaymentReference>
+    </UniversalBankTransaction>
+  </PaymentMethod>
+</Invoice>

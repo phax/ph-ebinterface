@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test file for the ebInterface 5.0 to 6.0 upgrade: language without ISO 639-1 equivalent and payment card -->
+<Invoice xmlns="http://www.ebinterface.at/schema/5p0/"
+         GeneratingSystem="ph-ebinterface upgrade test"
+         DocumentType="Invoice"
+         InvoiceCurrency="EUR"
+         Language="mul">
+  <InvoiceNumber>2024-0816</InvoiceNumber>
+  <InvoiceDate>2024-03-02</InvoiceDate>
+  <Biller>
+    <VATIdentificationNumber>ATU12345678</VATIdentificationNumber>
+    <Address>
+      <Name>Biller</Name>
+      <Town>Graz</Town>
+      <ZIP>8010</ZIP>
+      <Country>AT</Country>
+      <AddressExtension>Only extension</AddressExtension>
+    </Address>
+  </Biller>
+  <InvoiceRecipient>
+    <VATIdentificationNumber>ATU87654321</VATIdentificationNumber>
+    <Address>
+      <Name>Recipient</Name>
+      <Town>Linz</Town>
+      <ZIP>4020</ZIP>
+      <Country>AT</Country>
+    </Address>
+  </InvoiceRecipient>
+  <Details>
+    <ItemList>
+      <ListLineItem>
+        <Description>Item</Description>
+        <Quantity Unit="C62">1</Quantity>
+        <UnitPrice>10.00</UnitPrice>
+        <TaxItem>
+          <TaxableAmount>10.00</TaxableAmount>
+          <TaxPercent TaxCategoryCode="E">0</TaxPercent>
+          <TaxAmount>0</TaxAmount>
+        </TaxItem>
+        <LineItemAmount>10.00</LineItemAmount>
+      </ListLineItem>
+    </ItemList>
+  </Details>
+  <Tax>
+    <TaxItem>
+      <TaxableAmount>10.00</TaxableAmount>
+      <TaxPercent TaxCategoryCode="E">0</TaxPercent>
+      <TaxAmount>0</TaxAmount>
+    </TaxItem>
+    <OtherTax>
+      <Comment>Only other tax</Comment>
+      <Amount>0.10</Amount>
+    </OtherTax>
+  </Tax>
+  <TotalGrossAmount>10.10</TotalGrossAmount>
+  <PayableAmount>10.10</PayableAmount>
+  <PaymentMethod>
+    <PaymentCard>
+      <PrimaryAccountNumber>123456******1234</PrimaryAccountNumber>
+      <CardHolderName>Card Holder</CardHolderName>
+    </PaymentCard>
+  </PaymentMethod>
+</Invoice>
