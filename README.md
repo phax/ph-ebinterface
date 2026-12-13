@@ -52,7 +52,7 @@ See https://github.com/phax/ph-jaxb-pom#gradle-usage for help on this specific i
   
 # News and noteworthy
 
-v8.2.0 - work in progress
+v8.2.0 - 2026-12-13
 * Requires at least ph-commons 12.9.2
 * Added the new class `CEbInterfaceVersion` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-ebinterface-version.properties`
 * Added the new class `EbInterfaceUpgrader` that upgrades ebInterface invoices of version 3.0 and later to ebInterface 6.1. Version 4.3 is upgraded directly to 6.1 to keep the below the line items. Information that 6.1 cannot represent otherwise is kept in `Extension/Custom` and reported as a warning; XML signatures are removed
